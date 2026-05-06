@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+  <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cliente WebSocket</title>
+  </head>
+  <body>
+    <h1>Cliente WebSocket</h1>
+    <button id="connectBtn">Conectar</button>
+    <button id="sendBtn" disabled>Enviar Mensaje</button>
+    <div id="log"></div>
+
+    <script>
+      // TODO: Implementar conexión WebSocket y manejo de eventos
+	const connectBtn = document.getElementById('connectBtn');
+	const sendBtn = document.getElementById('sendBtn');
+	const log = document.getElementById('log');
+	let socket;
+
+	connectBtn.onclick = () => {
+	socket = new WebSocket('ws://localhost:8080');
+
+	socket.onopen = () => {
+		log.innerHTML += '<p style="color: green">Conexion establecida</p>';
+		sendBtn.disabled = false;
+		connectBtn.disabled = true;
+	};
+
+	socket.onmessage = (event) => {
+		log.innerHTML += `<p> <b>Servidor dice:</b> ${event.data}</p>`;
+	};
+
+  socket.onclose = () => {
+    log.innerHTML += '<p style="color: red">Conexion cerrada</p>';
+		sendBtn.disabled = true;
+		connectBtn.disabled = false;
+  }
+	};
+	sendBtn.onclick = () => {
+	const texto = "Hola desde el navegador";
+	socket.send(texto);
+	log.innerHTML += `<p> Mensaje enviado: ${texto}</p>`;
+  };
+</script>
+  </body>
+  </html>
